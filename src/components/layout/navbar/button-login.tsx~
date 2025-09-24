@@ -1,0 +1,30 @@
+import {Buttons} from "@/components/ui/buttons";
+import React from "react";
+
+///<reference path="button-login.tsx"/>
+interface Props {
+    absolute?: boolean
+}
+
+export const ButtonLogin: React.FC<Props> = ({absolute = false}) => {
+    const user = null;
+    if (user){
+        return (
+            <h2>auth</h2>
+        )
+    }
+    if (absolute){
+        return (
+            <Buttons variant={'white-outlined'}>
+                ثبت‌نام/ ورود
+            </Buttons>
+        )
+    }
+    else {
+        return (
+            <Buttons variant={'secondary-outlined'}>
+                ثبت‌نام/ ورود
+            </Buttons>
+        )
+    }
+}
