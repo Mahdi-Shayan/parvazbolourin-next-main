@@ -39,9 +39,9 @@ export const HomeMemoriesTexts:React.FC<Props> = (props) => {
                 initialSlide={2}
                 className={cn([props.sliderClassName , 'w-full h-full custom-swiper-scrollbar !pr-5'])}
             >
-                {Array.from({length: 10}).map((_, index) => (
-                    <SwiperSlide className={'text-white'}>
-                        <div className={'w-full h-full'}>
+                {Array.from({length: 3}).map((_, index) => (
+                    <SwiperSlide className={'text-white h-max'}>
+                        <div className={'w-full h-max'}>
                             <div className={'flex items-center gap-3'}>
                                 <Avatar className={'w-[60px] h-[60px]'}>
                                     <AvatarImage src="https://github.com/shadcn.png"/>

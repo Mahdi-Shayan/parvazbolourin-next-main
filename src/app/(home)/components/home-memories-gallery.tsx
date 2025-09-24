@@ -45,7 +45,7 @@ export const HomeMemoriesGallery: React.FC<Props> = (props) => {
                 }}
             >
 
-                {Array.from({length: 10}).map((_, index) => (
+                {Array.from({length: 3}).map((_, index) => (
                     <SwiperSlide className="rounded-15 w-full h-full p-5">
                         <div className="flex-center gap-2 lg:gap-5">
                             <div className="flex flex-col w-1/2 h-full gap-2 lg:gap-5">

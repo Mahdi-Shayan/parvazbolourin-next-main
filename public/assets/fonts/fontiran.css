@@ -87,4 +87,44 @@
 	url('woff2/IRANSansXFaNum-Regular.woff2') format('woff2');	
 }
 
+@font-face {
+	font-family: roboto-bold;
+	font-style: normal;
+	font-weight: normal;
+	src: url('woff/Roboto-Bold.woff') format('woff'),   
+	url('woff2/Roboto-Bold.woff2') format('woff2');	
+}
+
+@font-face {
+	font-family: roboto-medium;
+	font-style: normal;
+	font-weight: normal;
+	src: url('woff/Roboto-Medium.woff') format('woff'),   
+	url('woff2/Roboto-Medium.woff2') format('woff2');	
+}
+
+@font-face {
+	font-family: roboto-light;
+	font-style: normal;
+	font-weight: normal;
+	src: url('woff/Roboto-Light.woff') format('woff'),   
+	url('woff2/Roboto-Light.woff2') format('woff2');	
+}
+
+@font-face {
+	font-family: roboto-extralight;
+	font-style: normal;
+	font-weight: normal;
+	src: url('woff/Roboto-ExtraLight.woff') format('woff'),   
+	url('woff2/Roboto-ExtraLight.woff2') format('woff2');	
+}
+
+@font-face {
+	font-family: roboto-regular;
+	font-style: normal;
+	font-weight: normal;
+	src: url('woff/Roboto-Regular.woff') format('woff'),   
+	url('woff2/Roboto-Regular.woff2') format('woff2');	
+}
+
 
