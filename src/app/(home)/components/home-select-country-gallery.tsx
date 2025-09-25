@@ -1,3 +1,5 @@
+"use client"
+
 import React, { Fragment, useEffect, useState } from "react";
 import Flag from "react-world-flags";
 import countries from "i18n-iso-countries";
@@ -25,6 +27,8 @@ export const HomeSelectCountryGallery: React.FC<{ country: string }> = ({ countr
         setImages(data);
         setLoading(false);
     }
+
+    
 
     useEffect(() => {
         if (!country) return;

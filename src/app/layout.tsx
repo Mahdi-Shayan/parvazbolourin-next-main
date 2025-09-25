@@ -72,7 +72,7 @@ export default function RootLayout({
         <body className={`antialiased min-h-svh flex flex-col`}>
             <ErrorBoundary>
                 <NuqsAdapter>
-                    <main className="flex-grow">
+                    <main className="flex-grow overflow-x-hidden">
                         {children}
                     </main>
                     <Footer/>

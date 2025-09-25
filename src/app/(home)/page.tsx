@@ -11,6 +11,8 @@ import { HomeWeblogSingle } from "@/app/(home)/components/home-weblog-single";
 import { HomeWeblogSlider } from "@/app/(home)/components/home-weblog-slider";
 import type { Metadata } from "next";
 import Loading from "@/app/(main)/loading";
+import { travelsPlan } from "@/constants";
+import HomeClouds from "@/components/home-clouds";
 
 // Add page-specific metadata
 export const metadata: Metadata = {
@@ -29,15 +31,7 @@ export default function Home() {
             <section className={"min-h-svh relative z-0"}>
                 <div className={"h-[70svh] lg:h-svh relative -z-10"}>
                     <HomeHeroSlider />
-                    <figure className={"w-full absolute -bottom-[40px] lg:-bottom-[20%] z-0 pointer-events-none"}>
-                        <Image
-                            src={"/assets/images/static/Clouds.png"}
-                            alt={"hero"}
-                            width={1920}
-                            height={1080}
-                            className={"w-full h-full object-cover"}
-                        />
-                    </figure>
+                    <HomeClouds />
                 </div>
                 <HomeSearchItems />
             </section>
@@ -90,23 +84,9 @@ export default function Home() {
                     "home-weblog-vector relative h-full lg:w-full flex flex-col items-center justify-center gap-10 bg-[#F5F5F5] py-14 px-5"
                 }
             >
-                {Array(3)
-                    .fill(0)
-                    .map((_, index) => (
-                        <HomeWeblogSingle
-                            key={index}
-                            right={index % 2 === 1}
-                            data={{
-                                src: "/assets/images/dynamic/china.png",
-                                heading: "برنامه سفر ژاپن",
-                                description: `چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد، کتابهای زیادی در شصت و سه درصد گذشته حال و آینده برای شرایط فعلی تکنولوژی مورد نیاز.
-برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد کتابهای زیادی در شصت و سه درصد گذشته حال و آینده شناخت فراوان جامعه و متخصصان را می طلبد.`,
-                                headingLink: "#",
-                                heading2: "بازارها را هرگز فراموش نمیکنید",
-                                description2: `برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد کتابهای زیادی در شصت و سه درصد گذشته حال و آینده شناخت فراوان جامعه و متخصصان را می طلبد تا با نرم افزارها.`,
-                            }}
-                        />
-                    ))}
+                {travelsPlan.map((plan, index) => (
+                    <HomeWeblogSingle key={index} right={index % 2 === 1} data={{ ...plan }} />
+                ))}
             </section>
 
             <section className={"container-main flex-center flex-col w-full mb-10"}>
