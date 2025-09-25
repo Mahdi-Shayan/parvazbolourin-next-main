@@ -18,6 +18,7 @@ import { TourDetailType } from "@/types/tours";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { fetcher } from "@/helpers/fetcher";
+import Link from "next/link";
 
 export const HomeChosenToursSlider: React.FC = () => {
     const [activeIndex, setActiveIndex] = useState<number>(0);
@@ -35,12 +36,11 @@ export const HomeChosenToursSlider: React.FC = () => {
         return <p className="text-red-500">خطا در دریافت اطلاعات. لطفاً دوباره تلاش کنید.</p>;
     }
 
-    if (!data) {
+    if (!data && !isLoading) {
         return <p>هیچ داده‌ای یافت نشد.</p>;
     }
 
-    console.log(data);
-    const tours: TourDetailType[] = data.data.tours;
+    const tours: TourDetailType[] = data?.data.tours;
 
     return (
         <div className="home-chosen-tours h-full flex-center relative">
@@ -77,65 +77,71 @@ export const HomeChosenToursSlider: React.FC = () => {
                         setActiveIndex(idx);
                     }}
                 >
-                    {tours.map((tour, index) => (
-                        <SwiperSlide key={index} className="rounded-15 overflow-clip group">
-                            {isLoading ? (
-                                <Skeleton className="rounded-15 overflow-clip bg-gray-100 h-full w-full" />
-                            ) : (
-                                <AspectRatio className={"rounded-15 overflow-clip bg-gray-100 h-full w-full"} ratio={1}>
-                                    <div
-                                        className={
-                                            "absolute top-0 left-0 w-full h-full bg-black/30 z-10 flex transition-all justify-between flex-col text-white p-4 group-hover:bg-dark/50"
-                                        }
-                                    >
-                                        <div className="flex items-center justify-between">
-                                            <div className="flex flex-row-reverse">
-                                                {tour.countries.map((country) => (
-                                                    <Flag
-                                                        key={country.id}
-                                                        code={country.code}
-                                                        className={cn(
-                                                            "size-8 rounded-full object-cover object-center border-2 shadow-md brightness-90 group-hover:ml-1 transition-all",
-                                                            tour.countries.length > 1 && "-ml-4"
-                                                        )}
-                                                    />
-                                                ))}
-                                            </div>
-                                            <div className="flex items-center gap-2 font-roboto-medium text-end">
-                                                <p className="font-roboto-light max-lg:text-sm">Days</p>
-                                                <h4 className={"text-[28px] lg:text-[36px]"}>15</h4>
-                                            </div>
-                                        </div>
-                                        <p className="text-14 lg:text-16 text-end group-hover:hidden">
-                                            {tour.description.split("", 60)}
-                                        </p>
-                                    </div>
+                    {isLoading
+                        ? Array.from({ length: 5 }).map((_, ind) => (
+                              <Skeleton key={ind} className="rounded-15 overflow-clip bg-gray-100 h-full w-full" />
+                          ))
+                        : tours.map((tour, index) => (
+                              <SwiperSlide key={index} className="rounded-15 overflow-clip group">
+                                  <AspectRatio
+                                      className={"rounded-15 overflow-clip bg-gray-100 h-full w-full"}
+                                      ratio={1}
+                                  >
+                                      <div
+                                          className={
+                                              "absolute top-0 left-0 w-full h-full bg-black/30 z-10 flex transition-all justify-between flex-col text-white p-4 group-hover:bg-dark/50"
+                                          }
+                                      >
+                                          <div className="flex items-center justify-between">
+                                              <div className="flex flex-row-reverse">
+                                                  {tour.countries.map((country) => (
+                                                      <Flag
+                                                          key={country.id}
+                                                          code={country.code}
+                                                          className={cn(
+                                                              "size-8 rounded-full object-cover object-center border-2 shadow-md brightness-90 group-hover:ml-1 transition-all",
+                                                              tour.countries.length > 1 && "-ml-4"
+                                                          )}
+                                                      />
+                                                  ))}
+                                              </div>
+                                              <div className="flex items-center gap-2 font-roboto-medium text-end">
+                                                  <p className="font-roboto-light max-lg:text-sm">Days</p>
+                                                  <h4 className={"text-[28px] lg:text-[36px]"}>15</h4>
+                                              </div>
+                                          </div>
+                                          <p className="text-14 lg:text-16 text-end group-hover:hidden">
+                                              {tour.description.split("", 60)}
+                                          </p>
+                                      </div>
 
-                                    {/* while hover starts */}
-                                    <div className="group-hover:absolute opacity-0 group-hover:opacity-100 flex flex-col justify-between items-center p-5 pt-24 text-center size-full text-white z-10">
-                                        <div className="flex flex-wrap justify-center mb-4">
-                                            {tour.countries.map((c, ind) => (
-                                                <p key={c.id}>
-                                                    {c.name}
-                                                    {ind !== tour.countries.length - 1 && (
-                                                        <span className="mx-2">|</span>
-                                                    )}
-                                                </p>
-                                            ))}
-                                        </div>
-                                        <p className="text-sm">{tour.description}</p>
-                                    </div>
-                                    <Image
-                                        priority
-                                        src={`${process.env.NEXT_PUBLIC_API_PATH}/${tour.image.path}`}
-                                        alt={tour.image.alt}
-                                        fill={true}
-                                        className={"object-cover"}
-                                    />
-                                </AspectRatio>
-                            )}
-                        </SwiperSlide>
-                    ))}
+                                      {/* while hover starts */}
+                                      <Link
+                                          href={`/tours/${tour.slug}`}
+                                          className="group-hover:absolute opacity-0 group-hover:opacity-100 flex flex-col justify-between items-center p-5 pt-20 text-center size-full text-white z-10 cursor-pointer"
+                                      >
+                                          <div className="flex flex-wrap justify-center mb-4">
+                                              {tour.countries.map((c, ind) => (
+                                                  <p key={c.id}>
+                                                      {c.name}
+                                                      {ind !== tour.countries.length - 1 && (
+                                                          <span className="mx-2">|</span>
+                                                      )}
+                                                  </p>
+                                              ))}
+                                          </div>
+                                          <p className="text-sm">{tour.description}</p>
+                                      </Link>
+                                      <Image
+                                          priority
+                                          src={`${process.env.NEXT_PUBLIC_API_PATH}/${tour.image.path}`}
+                                          alt={tour.image.alt}
+                                          fill={true}
+                                          className={"object-cover"}
+                                      />
+                                  </AspectRatio>
+                              </SwiperSlide>
+                          ))}
                 </Swiper>
                 <div className="!w-full swiper-pagination-chosen-tours flex items-center justify-center gap-2 transition-all" />
             </div>
