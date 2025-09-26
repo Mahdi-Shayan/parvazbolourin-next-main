@@ -36,7 +36,7 @@ export default function Home() {
                 <HomeSearchItems />
             </section>
             <section className={"container-main max-lg:mt-[110px]"}>
-                <div className="max-lg:mb-10">
+                <div className="max-lg:mb-10 max-md:!mb-0">
                     <h2 className={"text-primary text-24 text-center font-semibold"}>
                         کشور مورد علاقتو اینجا انتخاب کن
                     </h2>
