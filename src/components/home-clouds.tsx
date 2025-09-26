@@ -15,6 +15,48 @@ function HomeClouds() {
                     className="w-full h-full object-cover"
                 />
             </motion.figure>
+            <motion.div
+                animate={{ x: ["0%", "50%"] }}
+                transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+                className="absolute w-max flex -bottom-[80px] md:-bottom-[32%] overflow-hidden"
+            >
+                <figure className="w-[120vw] z-0 pointer-events-none scale-x-[-1]">
+                    <Image
+                        src="/assets/images/static/Clouds.png"
+                        alt="hero"
+                        width={1920}
+                        height={1080}
+                        className="w-full h-full object-cover"
+                    />
+                </figure>
+                <figure className="w-[120vw] z-0 pointer-events-none">
+                    <Image
+                        src="/assets/images/static/Clouds.png"
+                        alt="hero"
+                        width={1920}
+                        height={1080}
+                        className="w-full h-full object-cover"
+                    />
+                </figure>
+                <figure className="w-[120vw] z-0 pointer-events-none scale-x-[-1]">
+                    <Image
+                        src="/assets/images/static/Clouds.png"
+                        alt="hero"
+                        width={1920}
+                        height={1080}
+                        className="w-full h-full object-cover"
+                    />
+                </figure>
+                <figure className="w-[120vw] z-0 pointer-events-none">
+                    <Image
+                        src="/assets/images/static/Clouds.png"
+                        alt="hero"
+                        width={1920}
+                        height={1080}
+                        className="w-full h-full object-cover"
+                    />
+                </figure>
+            </motion.div>
             <motion.figure
                 animate={{ y: [15, 0, 15, 0, 15] }}
                 transition={{
