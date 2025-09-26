@@ -1,4 +1,4 @@
-import { TravelServiceCategory, TravelsPlanType } from "@/types/index.js";
+import { HomeHeroSliderType, TravelServiceCategory, TravelsPlanType } from "@/types/index.js";
 
 export const travelServiceCategory: TravelServiceCategory[] = [
     {
@@ -262,4 +262,12 @@ export const travelsPlan: TravelsPlanType[] = [
         heading2: "",
         description2: `برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد کتابهای زیادی در شصت و سه درصد گذشته حال و آینده شناخت فراوان جامعه و متخصصان را می طلبد تا با نرم افزارها شناخت بیشتری را برای طراحان رایانه‌ای.`,
     },
+];
+
+export const homeHeroSlider: HomeHeroSliderType[] = [
+    { src: "/assets/images/dynamic/herobackground.png", alt: "home slide image" },
+    { src: "/assets/images/dynamic/paris.webp", alt: "home slide image" },
+    { src: "/assets/images/dynamic/italy.webp", alt: "home slide image" },
+    { src: "/assets/images/dynamic/poland.webp", alt: "home slide image" },
+    { src: "/assets/images/dynamic/torkey.webp", alt: "home slide image" },
 ];

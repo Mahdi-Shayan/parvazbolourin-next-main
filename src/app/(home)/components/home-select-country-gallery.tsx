@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import React, { Fragment, useEffect, useState } from "react";
 import Flag from "react-world-flags";
@@ -11,6 +11,9 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { Buttons } from "@/components/ui/buttons";
 import { BgDots } from "@/components/ui/icons/bg-dots";
+import useSWR from "swr";
+import { fetcher } from "@/helpers/fetcher";
+import { TourDetailType } from "@/types/tours";
 
 export const HomeSelectCountryGallery: React.FC<{ country: string }> = ({ country }) => {
     const id = country ? country.split("_")[2] : "";
@@ -18,17 +21,39 @@ export const HomeSelectCountryGallery: React.FC<{ country: string }> = ({ countr
     const [images, setImages] = useState<any[]>([]);
     const [loading, setLoading] = useState(false);
 
-    async function getImages() {
-        const enName = countries.getName(id, "en");
-        if (!enName) return;
-        setLoading(true);
-        setImages([]);
-        const data = await getLocationOnMap(enName);
-        setImages(data);
-        setLoading(false);
+    const { data, isLoading, error } = useSWR(
+        `${process.env.NEXT_PUBLIC_API_PATH}/api/v1/landing/country/tours?country_id=${id}`,
+        fetcher,
+        { refreshInterval: 500_000, revalidateOnFocus: false }
+    );
+
+    useEffect(() => {
+        setLoading(isLoading);
+    }, [isLoading]);
+
+    if (!data && !isLoading) {
+        return <div className="flex items-center justify-center size-full text-lg">اطلاعاتی پیدا نشد!</div>;
     }
 
-    
+    if (error) {
+        return (
+            <div className="flex items-center justify-center size-full text-lg text-red-500">
+                خطای سمت سرور، لطفا مجدد تلاش کنید!
+            </div>
+        );
+    }
+
+    const tours: TourDetailType[] = data?.data?.tours ?? [];
+    function getImages() {
+        const images: { alt: string; path: string }[] = [];
+
+        tours.slice(0, 3).forEach((tour) => {
+            const { path, alt } = tour.image;
+            images.push({ alt, path });
+        });
+
+        return images;
+    }
 
     useEffect(() => {
         if (!country) return;
@@ -37,7 +62,7 @@ export const HomeSelectCountryGallery: React.FC<{ country: string }> = ({ countr
         const enName = countries.getName(id, "en") || "";
         const faName = countries.getName(id, "fa") || "";
         setCountryName(`${faName} — ${enName}`);
-        getImages();
+        setImages(getImages());
     }, [country]);
 
     const cartInfpContainerStyle = "absolute text-white p-3 z-10 size-full top-0 left-0";
@@ -52,7 +77,7 @@ export const HomeSelectCountryGallery: React.FC<{ country: string }> = ({ countr
             <div className="grid grid-cols-6 grid-rows-3 gap-3 mt-5 relative max-w-[500px] w-full max-lg:mx-auto">
                 <BgDots className={"-right-14 -top-10"} columns={8} rows={10} />
                 <BgDots className={"-left-[10%] -bottom-[10%]"} columns={11} rows={6} />
-                {loading ? (
+                {loading || isLoading ? (
                     <Fragment>
                         <Skeleton className={"col-span-2 h-[180px] rounded-md"} />
                         <Skeleton className={"col-span-2 h-[180px] rounded-md"} />
@@ -114,8 +139,8 @@ export const HomeSelectCountryGallery: React.FC<{ country: string }> = ({ countr
                                         </div>
                                     )}
                                     <Image
-                                        src={image.urls.regular}
-                                        alt={image.alt_description || "tourist attraction"}
+                                        src={`${process.env.NEXT_PUBLIC_API_PATH}/${image.path}`}
+                                        alt={image.alt || "tourist attraction"}
                                         fill
                                         priority
                                         sizes={"50vw"}

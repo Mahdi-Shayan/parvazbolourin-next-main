@@ -8,6 +8,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import Image from "next/image";
+import { homeHeroSlider } from "@/constants";
 
 export const HomeHeroSlider: React.FC = () => {
     const [swiperIndex, setSwiperIndex] = useState<number>(1);
@@ -46,71 +47,21 @@ export const HomeHeroSlider: React.FC = () => {
                     },
                 }}
             >
-                <SwiperSlide className={"w-full h-full relative"}>
-                    <div className={"slider-gradient-bg w-full h-full absolute z-10 left-0"} />
-                    <div className={"w-full h-full"}>
-                        <Image
-                            src="/assets/images/dynamic/herobackground.png"
-                            alt="home slide image"
-                            fill
-                            sizes="(max-width: 1980px) 100vw, 12px"
-                            className="object-cover"
-                            priority
-                        />
-                    </div>
-                </SwiperSlide>
-                <SwiperSlide className={"w-full h-full relative"}>
-                    <div className={"slider-gradient-bg w-full h-full absolute z-10 left-0"} />
-                    <div className={"w-full h-full"}>
-                        <Image
-                            src="/assets/images/dynamic/herobackground.png"
-                            alt="home slide image"
-                            fill
-                            sizes="(max-width: 1980px) 100vw, 12px"
-                            className="object-cover"
-                            priority
-                        />
-                    </div>
-                </SwiperSlide>
-                <SwiperSlide className={"w-full h-full relative"}>
-                    <div className={"slider-gradient-bg w-full h-full absolute z-10 left-0"} />
-                    <div className={"w-full h-full"}>
-                        <Image
-                            src="/assets/images/dynamic/herobackground.png"
-                            alt="home slide image"
-                            fill
-                            sizes="(max-width: 1980px) 100vw, 12px"
-                            className="object-cover"
-                            priority
-                        />
-                    </div>
-                </SwiperSlide>
-                <SwiperSlide className={"w-full h-full relative"}>
-                    <div className={"slider-gradient-bg w-full h-full absolute z-10 left-0"} />
-                    <div className={"w-full h-full"}>
-                        <Image
-                            src="/assets/images/dynamic/herobackground.png"
-                            alt="home slide image"
-                            fill
-                            sizes="(max-width: 1980px) 100vw, 12px"
-                            className="object-cover"
-                            priority
-                        />
-                    </div>
-                </SwiperSlide>
-                <SwiperSlide className={"w-full h-full relative"}>
-                    <div className={"slider-gradient-bg w-full h-full absolute z-10 left-0"} />
-                    <div className={"w-full h-full"}>
-                        <Image
-                            src="/assets/images/dynamic/herobackground.png"
-                            alt="home slide image"
-                            fill
-                            sizes="(max-width: 1980px) 100vw, 12px"
-                            className="object-cover"
-                            priority
-                        />
-                    </div>
-                </SwiperSlide>
+                {homeHeroSlider.map((slider, ind) => (
+                    <SwiperSlide key={ind} className={"w-full h-full relative"}>
+                        <div className={"slider-gradient-bg w-full h-full absolute z-10 left-0"} />
+                        <div className={"w-full h-full"}>
+                            <Image
+                                src={slider.src}
+                                alt="home slide image"
+                                fill
+                                sizes="(max-width: 1980px) 100vw, 12px"
+                                className="object-cover"
+                                priority
+                            />
+                        </div>
+                    </SwiperSlide>
+                ))}
             </Swiper>
             {/* Pagination container */}
             <div className="swiper-pagination-home" />

@@ -55,6 +55,7 @@ export const HomeSelectCountrySlider: React.FC<Props> = ({ country, setCountryAc
                         swiperRef.current = swiper;
                     }}
                     modules={[Pagination]}
+                    loop
                     breakpoints={{
                         320: { slidesPerView: 1, spaceBetween: 0 },
                         1024: { slidesPerView: 1, spaceBetween: 5 },

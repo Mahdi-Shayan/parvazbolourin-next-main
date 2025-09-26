@@ -59,3 +59,8 @@ export interface TravelsPlanType {
     heading2: string;
     description2: string;
 }
+
+export interface HomeHeroSliderType {
+    src: string;
+    alt: string;
+}
