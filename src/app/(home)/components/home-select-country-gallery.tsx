@@ -14,6 +14,14 @@ import { BgDots } from "@/components/ui/icons/bg-dots";
 import useSWR from "swr";
 import { fetcher } from "@/helpers/fetcher";
 import { TourDetailType } from "@/types/tours";
+import Link from "next/link";
+
+interface ImagesType {
+    alt: string;
+    path: string;
+    name: string;
+    slug: string;
+}
 
 export const HomeSelectCountryGallery: React.FC<{ country: string }> = ({ country }) => {
     const id = country ? country.split("_")[2] : "";
@@ -45,11 +53,11 @@ export const HomeSelectCountryGallery: React.FC<{ country: string }> = ({ countr
 
     const tours: TourDetailType[] = data?.data?.tours ?? [];
     function getImages() {
-        const images: { alt: string; path: string }[] = [];
+        const images: ImagesType[] = [];
 
         tours.slice(0, 3).forEach((tour) => {
             const { path, alt } = tour.image;
-            images.push({ alt, path });
+            images.push({ alt, path, name: tour.name, slug: tour.slug });
         });
 
         return images;
@@ -90,13 +98,14 @@ export const HomeSelectCountryGallery: React.FC<{ country: string }> = ({ countr
                     images.map((image, idx) => {
                         if (idx <= 5) {
                             return (
-                                <div
+                                <Link
+                                    href={`/tours/${image.slug}`}
                                     key={idx}
                                     className={cn([
                                         idx <= 2 && "col-span-2",
                                         idx === 3 && "col-span-full",
                                         idx >= 4 && "col-span-3",
-                                        "relative w-full  bg-gray-100 h-[180px] rounded-[16px] overflow-hidden group shadow-md",
+                                        "relative w-full bg-gray-100 h-[180px] rounded-[16px] overflow-hidden group shadow-md",
                                     ])}
                                 >
                                     {idx < 3 && (
@@ -116,8 +125,8 @@ export const HomeSelectCountryGallery: React.FC<{ country: string }> = ({ countr
 
                                             {/* bottom of image */}
                                             <div className="-space-y-1">
-                                                <h4 className="text-xl">Visby, Gotland</h4>
-                                                <p className="text-base font-roboto-base">Sweden</p>
+                                                <h4 className="text-xl">{image.name}</h4>
+                                                <p className="text-base font-roboto-base"></p>
                                             </div>
                                         </div>
                                     )}
@@ -147,7 +156,7 @@ export const HomeSelectCountryGallery: React.FC<{ country: string }> = ({ countr
                                         style={{ objectFit: "cover" }}
                                         className="brightness-90"
                                     />
-                                </div>
+                                </Link>
                             );
                         }
                     })
